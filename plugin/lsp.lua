@@ -31,17 +31,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
 --
 
 -- Lua
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "lua",
+  once = true,
+  callback = function()
+    vim.pack.add({ { src = "https://github.com/folke/lazydev.nvim" } })
+    require("lazydev").setup({
+      library = { { path = "${3rd}/luv/library", words = { "vim%.uv" } } },
+    })
+  end,
+})
+
+vim.lsp.enable("lua_ls")
+
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
-      formatting = {
-        enabled = false,
-      },
-      workspace = {
-        library = {
-          vim.env.VIMRUNTIME,
-        },
-      },
+      formatting = { enabled = false },
       telemetry = { enable = false },
     },
   },
