@@ -1,4 +1,7 @@
-vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
+vim.pack.add({
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/b0o/schemastore.nvim",
+})
 
 -- Perform operations when a language server attaches
 --
@@ -10,8 +13,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Auto-format ("lint") on save.
     -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
     if
-      not client:supports_method("textDocument/willSaveWaitUntil")
-      and client:supports_method("textDocument/formatting")
+        not client:supports_method("textDocument/willSaveWaitUntil")
+        and client:supports_method("textDocument/formatting")
     then
       vim.api.nvim_create_autocmd("BufWritePre", {
         group = vim.api.nvim_create_augroup("my.lsp", { clear = false }),
@@ -45,3 +48,53 @@ vim.lsp.config("lua_ls", {
 })
 
 vim.lsp.enable({ "lua_ls", "stylua" })
+
+-- Web dev
+--
+vim.lsp.config("tsc", {
+  settings = {
+    ["js/ts"] = {
+      format = {
+        enable = false,
+      },
+    },
+  },
+})
+
+vim.lsp.enable({
+  "cssls",
+  "html",
+  "oxfmt",
+  "oxlint",
+  "tailwindcss",
+  "tsc",
+})
+
+-- JSON/YAML/TOML
+--
+vim.lsp.config("jsonls", {
+  settings = {
+    json = {
+      schemas = require("schemastore").json.schemas(),
+      validate = { enable = true },
+    },
+  },
+})
+
+vim.lsp.config("yamlls", {
+  settings = {
+    json = {
+      schemas = require("schemastore").yaml.schemas(),
+      validate = { enable = true },
+    },
+  },
+})
+
+vim.lsp.enable({ "jsonls", "taplo", "yamlls" })
+
+-- Others
+--
+vim.lsp.enable({
+  "bashls",
+  "tilt_ls",
+})

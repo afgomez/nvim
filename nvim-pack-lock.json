@@ -11,6 +11,10 @@
     "oil.nvim": {
       "rev": "b73018b75affd13fa38e2fc94ef753b465f770d7",
       "src": "https://github.com/stevearc/oil.nvim"
+    },
+    "schemastore.nvim": {
+      "rev": "cef8d093b63c9be7e8b49f7dc341e8447fc4c300",
+      "src": "https://github.com/b0o/schemastore.nvim"
     }
   }
 }
