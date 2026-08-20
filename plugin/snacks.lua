@@ -1,0 +1,47 @@
+vim.pack.add({ "https://github.com/folke/snacks.nvim" })
+
+require("snacks").setup({
+  -- File (and others) picker
+  picker = {
+    enabled = true,
+    sources = {
+      files = { hidden = true, cmd = "rg" },
+    },
+    matcher = {
+      frecency = true,
+    },
+    formatters = {
+      file = { filename_first = true },
+    },
+    layout = {
+      preset = "vertical",
+      hidden = { "preview" },
+    },
+
+    -- used for things like LSP actions
+    ui_select = true,
+    win = {
+      input = {
+        keys = {
+          ["<Esc>"] = { "close", mode = { "n", "i" } },
+        },
+      },
+    },
+  },
+})
+
+vim.keymap.set("n", "<leader>f", function()
+  Snacks.picker.files()
+end, { desc = "Find files" })
+
+vim.keymap.set("n", "<leader>b", function()
+  Snacks.picker.buffers()
+end, { desc = "Find buffers" })
+
+vim.keymap.set("n", "<leader>s", function()
+  Snacks.picker.lsp_symbols()
+end, { desc = "Find buffers" })
+
+vim.keymap.set("n", "<leader>S", function()
+  Snacks.picker.lsp_workspace_symbols()
+end, { desc = "Find buffers" })
