@@ -33,7 +33,6 @@ vim.o.splitbelow = true
 vim.o.clipboard = "unnamed,unnamedplus"
 
 -- Fold
---
 vim.o.foldlevel = 9999
 vim.o.foldmethod = "expr"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
