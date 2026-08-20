@@ -10,10 +10,10 @@ vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = tr
 
 -- Buffer switching
 vim.keymap.set(
-   "n",
-   "<leader><leader>",
-   "<c-^>",
-   { noremap = true, silent = true, desc = "Jump to previous buffer" }
+  "n",
+  "<leader><leader>",
+  "<c-^>",
+  { noremap = true, silent = true, desc = "Jump to previous buffer" }
 )
 
 -- Don't open help

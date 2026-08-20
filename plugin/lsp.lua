@@ -1,0 +1,47 @@
+vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
+
+-- Perform operations when a language server attaches
+--
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("my.lsp", {}),
+  callback = function(ev)
+    local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+
+    -- Auto-format ("lint") on save.
+    -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
+    if
+      not client:supports_method("textDocument/willSaveWaitUntil")
+      and client:supports_method("textDocument/formatting")
+    then
+      vim.api.nvim_create_autocmd("BufWritePre", {
+        group = vim.api.nvim_create_augroup("my.lsp", { clear = false }),
+        buffer = ev.buf,
+        callback = function()
+          vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 2000 })
+        end,
+      })
+    end
+  end,
+})
+
+-- Specific language server configurations
+--
+
+-- Lua
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      formatting = {
+        enabled = false,
+      },
+      workspace = {
+        library = {
+          vim.env.VIMRUNTIME,
+        },
+      },
+      telemetry = { enable = false },
+    },
+  },
+})
+
+vim.lsp.enable({ "lua_ls", "stylua" })
