@@ -16,6 +16,10 @@ require("snacks").setup({
     layout = {
       preset = "vertical",
       hidden = { "preview" },
+      layout = {
+        row = 3,
+        max_height = 20,
+      },
     },
 
     -- used for things like LSP actions
