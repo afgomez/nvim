@@ -18,3 +18,6 @@ vim.keymap.set(
 
 -- Don't open help
 vim.keymap.set({ "n", "i" }, "<F1>", "<Nop>", { silent = true, noremap = true })
+
+-- macOS keymaps
+vim.keymap.set({ "n", "i" }, "<D-s>", "<cmd>w<CR>", { silent = true, noremap = true })

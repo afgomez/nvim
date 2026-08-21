@@ -38,6 +38,10 @@ vim.keymap.set("n", "<leader>f", function()
   Snacks.picker.files()
 end, { desc = "Find files" })
 
+vim.keymap.set("n", "<D-p>", function()
+  Snacks.picker.files()
+end, { desc = "Find files" })
+
 vim.keymap.set("n", "<leader>b", function()
   Snacks.picker.buffers()
 end, { desc = "Find buffers" })
