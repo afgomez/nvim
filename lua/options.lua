@@ -64,7 +64,6 @@ vim.o.showbreak = "↪"
 vim.o.winborder = "rounded"
 
 -- Statusline
-vim.o.showmode = false
 vim.o.cmdheight = 2
 
 -- Timings
