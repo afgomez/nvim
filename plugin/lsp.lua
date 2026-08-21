@@ -78,6 +78,8 @@ vim.lsp.config("tsc", {
   settings = {
     ["js/ts"] = {
       format = { enable = false },
+      preferTypeOnlyAutoImports = true,
+      preferGoToSourceDefinition = true,
     },
   },
 })
