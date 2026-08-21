@@ -1,8 +1,9 @@
 vim.opt.autocomplete = true
 
-vim.opt.complete:append(".^5,w^5,b^5,u^5,o^10,F^10")
+vim.opt.complete = ".^5,w^5,b^5,u^5,o^10,F^10"
 vim.opt.completeopt = "menuone,noselect,popup,fuzzy,preview"
 vim.opt.pumwidth = 40
+vim.opt.pumheight = 10
 
 -- disable autocomplete for snack prompts
 vim.api.nvim_create_autocmd("OptionSet", {
