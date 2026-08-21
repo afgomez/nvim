@@ -10,6 +10,11 @@ vim.pack.add({
   "https://github.com/tpope/vim-unimpaired",
   "https://github.com/tpope/vim-repeat",
   "https://github.com/nvim-tree/nvim-web-devicons",
+
+  -- These need tree-sitter to work
+  "https://github.com/andymass/vim-matchup",
+  "https://github.com/windwp/nvim-ts-autotag",
+  "https://github.com/folke/ts-comments.nvim",
 })
 
 require("guess-indent").setup({})
@@ -23,3 +28,13 @@ require("nvim-surround").setup({
 })
 
 require("nvim-autopairs").setup({})
+
+-- matchup settings
+vim.g.matchup_matchparen_deferred = 1
+vim.g.matchup_matchparen_deferred_show_delay = 50
+vim.g.matchup_matchparen_deferred_hide_delay = 300
+vim.g.matchparent_offscreen = { method = "popup" }
+
+require("nvim-ts-autotag").setup()
+
+require("ts-comments").setup()
