@@ -63,13 +63,13 @@ vim.lsp.enable({ "lua_ls", "stylua" })
 -- Web dev
 --
 vim.lsp.config("cssls", {
-  settings = {
+  init_options = {
     provideFormatter = false,
   },
 })
 
 vim.lsp.config("html", {
-  settings = {
+  init_options = {
     provideFormatter = false,
   },
 })
@@ -96,8 +96,8 @@ vim.lsp.enable({
 -- JSON/YAML/TOML
 --
 vim.lsp.config("jsonls", {
+  init_options = { provideFormatter = false },
   settings = {
-    provideFormatter = false,
     json = {
       schemas = require("schemastore").json.schemas(),
       validate = { enable = true },
@@ -106,8 +106,8 @@ vim.lsp.config("jsonls", {
 })
 
 vim.lsp.config("yamlls", {
+  init_options = { provideFormatter = false },
   settings = {
-    provideFormatter = false,
     json = {
       schemas = require("schemastore").yaml.schemas(),
       validate = { enable = true },
