@@ -5,6 +5,20 @@ vim.pack.add({
 
 -- Perform operations when a language server attaches
 --
+local priority_formatters = { "oxfmt", "stylua" }
+local function pick_priority_formatter(bufnr)
+  local clients = vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/formatting" })
+  for _, name in ipairs(priority_formatters) do
+    for _, client in ipairs(clients) do
+      if client.name == name then
+        return client.name
+      end
+    end
+  end
+end
+
+local format_group = vim.api.nvim_create_augroup("my.lsp.format", {})
+
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("my.lsp", {}),
   callback = function(ev)
@@ -15,17 +29,32 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.completion.enable(true, client.id, ev.buf)
     end
 
+    -- Register the save hook once per buffer, however many clients attach.
+    local attached_autocommands =
+      vim.api.nvim_get_autocmds({ group = format_group, event = "BufWritePre", buffer = ev.buf })
+    if #attached_autocommands > 0 then
+      return
+    end
+
     -- Auto-format ("lint") on save.
     -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
     if
-        not client:supports_method("textDocument/willSaveWaitUntil")
-        and client:supports_method("textDocument/formatting")
+      not client:supports_method("textDocument/willSaveWaitUntil")
+      and client:supports_method("textDocument/formatting")
     then
       vim.api.nvim_create_autocmd("BufWritePre", {
-        group = vim.api.nvim_create_augroup("my.lsp", { clear = false }),
+        group = format_group,
         buffer = ev.buf,
-        callback = function()
-          vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 2000 })
+        callback = function(e)
+          local priority_formatter = pick_priority_formatter(e.buf)
+          vim.lsp.buf.format({
+            bufnr = ev.buf,
+            id = client.id,
+            timeout_ms = 2000,
+            filter = priority_formatter and function(c)
+              return c.name == priority_formatter
+            end or nil,
+          })
         end,
       })
     end
@@ -62,22 +91,9 @@ vim.lsp.enable({ "lua_ls", "stylua" })
 
 -- Web dev
 --
-vim.lsp.config("cssls", {
-  init_options = {
-    provideFormatter = false,
-  },
-})
-
-vim.lsp.config("html", {
-  init_options = {
-    provideFormatter = false,
-  },
-})
-
 vim.lsp.config("tsc", {
   settings = {
     ["js/ts"] = {
-      format = { enable = false },
       preferTypeOnlyAutoImports = true,
       preferGoToSourceDefinition = true,
     },
@@ -96,7 +112,6 @@ vim.lsp.enable({
 -- JSON/YAML/TOML
 --
 vim.lsp.config("jsonls", {
-  init_options = { provideFormatter = false },
   settings = {
     json = {
       schemas = require("schemastore").json.schemas(),
@@ -106,7 +121,6 @@ vim.lsp.config("jsonls", {
 })
 
 vim.lsp.config("yamlls", {
-  init_options = { provideFormatter = false },
   settings = {
     json = {
       schemas = require("schemastore").yaml.schemas(),
