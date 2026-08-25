@@ -11,10 +11,12 @@ local function notify_failure(result)
   end)
 end
 
-function M.append(reference)
+function M.append(reference, on_success)
   vim.system({ "pi-remote", "append", reference }, { text = true }, function(result)
     if result.code ~= 0 then
       notify_failure(result)
+    elseif on_success then
+      vim.schedule(on_success)
     end
   end)
 end
