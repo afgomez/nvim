@@ -63,6 +63,8 @@ vim.o.showbreak = "↪"
 
 vim.o.winborder = "rounded"
 
+vim.o.title = true
+
 -- Statusline
 vim.o.cmdheight = 2
 
