@@ -23,4 +23,13 @@ vim.keymap.set("i", "<Tab>", function()
   return info.selected >= 0 and "<C-y>" or "<C-n><C-y>"
 end, { expr = true })
 
+-- Remap "<CR>" to accept a selection or let nvim-autopairs handle it.
+vim.keymap.set("i", "<CR>", function()
+  local info = vim.fn.complete_info({ "mode", "selected" })
+  if info.selected >= 0 then
+    return vim.keycode("<C-y>")
+  end
+  return require("nvim-autopairs").autopairs_cr()
+end, { expr = true, replace_keycodes = false })
+
 vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get) -- manual trigger

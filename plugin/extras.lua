@@ -26,8 +26,10 @@ require("remember").setup({
 require("nvim-surround").setup({
   move_cursor = "sticky",
 })
-
-require("nvim-autopairs").setup({})
+require("nvim-autopairs").setup({
+  -- <CR> is mapped in lua/autocomplete.lua so it can confirm native completion first.
+  map_cr = false,
+})
 
 -- matchup settings
 vim.g.matchup_matchparen_deferred = 1
