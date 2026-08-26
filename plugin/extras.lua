@@ -15,6 +15,7 @@ vim.pack.add({
   "https://github.com/andymass/vim-matchup",
   "https://github.com/windwp/nvim-ts-autotag",
   "https://github.com/folke/ts-comments.nvim",
+  "https://github.com/RRethy/nvim-treesitter-endwise",
 })
 
 require("guess-indent").setup({})
