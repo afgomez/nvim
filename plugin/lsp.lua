@@ -26,6 +26,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Completion sources
     if client:supports_method("textDocument/completion") then
+      vim.bo[ev.buf].autocomplete = true
       vim.lsp.completion.enable(true, client.id, ev.buf)
     end
 

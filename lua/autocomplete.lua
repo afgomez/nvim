@@ -1,4 +1,5 @@
-vim.opt.autocomplete = true
+-- Keep automatic completion off by default; LSP attaches opt individual buffers in.
+vim.opt.autocomplete = false
 
 vim.opt.complete = "o^10,F^10,.^5,w^5,b^5,u^5"
 vim.opt.completeopt = "menuone,noselect,popup,fuzzy,preview"
