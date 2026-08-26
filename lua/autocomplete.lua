@@ -15,10 +15,15 @@ vim.api.nvim_create_autocmd("OptionSet", {
   end,
 })
 
-vim.keymap.set("i", "<Tab>", function()
+-- Remap "<TAB>" to jump through snippets or accept a completion selection.
+vim.keymap.set("i", "<TAB>", function()
+  if vim.snippet.active({ direction = 1 }) then
+    return "<Cmd>lua vim.snippet.jump(1)<CR>"
+  end
+
   local info = vim.fn.complete_info({ "mode", "selected" })
   if info.mode == "" then
-    return "<Tab>"
+    return "<TAB>"
   end
   return info.selected >= 0 and "<C-y>" or "<C-n><C-y>"
 end, { expr = true })
