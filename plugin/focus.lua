@@ -1,8 +1,6 @@
--- Auto-read when neovim gains focus
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
-  pattern = { "*" },
-  command = "silent! checktime",
-})
+vim.pack.add({ "https://github.com/diogo464/hotreload.nvim" })
+
+require("hotreload").setup({})
 
 -- Auto-save when neovim loses focus
 vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
