@@ -123,6 +123,7 @@ vim.lsp.enable({
   "html",
   "oxfmt",
   "oxlint",
+  "prismals",
   "tailwindcss",
   "tsc",
 })
