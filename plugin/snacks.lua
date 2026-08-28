@@ -20,12 +20,12 @@ require("snacks").setup({
       file = { filename_first = true },
     },
     layout = {
-      preset = "vertical",
-      hidden = { "preview" },
-      layout = {
-        row = 3,
-        max_height = 20,
-      },
+      -- preset = "vertical",
+      -- hidden = { "preview" },
+      -- layout = {
+      --   row = 3,
+      --   max_height = 20,
+      -- },
     },
 
     -- used for things like LSP actions
