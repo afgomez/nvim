@@ -5,7 +5,13 @@ require("snacks").setup({
   picker = {
     enabled = true,
     sources = {
-      files = { hidden = true, cmd = "rg" },
+      files = {
+        hidden = true,
+        follow = true,
+      },
+      lsp_symbols = {
+        filter = { default = true },
+      },
     },
     matcher = {
       frecency = true,
