@@ -34,9 +34,7 @@ require("nvim-autopairs").setup({
 
 -- matchup settings
 vim.g.matchup_matchparen_deferred = 1
-vim.g.matchup_matchparen_deferred_show_delay = 50
-vim.g.matchup_matchparen_deferred_hide_delay = 300
-vim.g.matchparent_offscreen = { method = "popup" }
+vim.g.matchup_matchparen_offscreen = { method = "popup" }
 
 require("nvim-ts-autotag").setup()
 
