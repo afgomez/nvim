@@ -66,7 +66,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
           local priority_formatter = pick_priority_formatter(e.buf)
           vim.lsp.buf.format({
             bufnr = ev.buf,
-            id = client.id,
             timeout_ms = 2000,
             filter = priority_formatter and function(c)
               return c.name == priority_formatter
