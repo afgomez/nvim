@@ -5,6 +5,21 @@ vim.pack.add({
 
 -- Perform operations when a language server attaches
 --
+-- Native LSP completion requests even when the prefix is empty. Cancel the
+-- omnifunc before it makes a request without a keyword character to complete.
+function vim.lsp.omnifunc_with_prefix(findstart, base)
+  if findstart == 1 then
+    local col = vim.fn.col(".") - 1
+    local before_cursor = vim.fn.strpart(vim.fn.getline("."), 0, col)
+    local prefix = vim.fn.matchstr(before_cursor, [[\k*$]])
+    if prefix == "" then
+      return -3
+    end
+  end
+
+  return vim.lsp.omnifunc(findstart, base)
+end
+
 local priority_formatters = { "oxfmt", "stylua" }
 local function pick_priority_formatter(bufnr)
   local clients = vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/formatting" })
@@ -28,6 +43,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client:supports_method("textDocument/completion") then
       vim.bo[ev.buf].autocomplete = true
       vim.lsp.completion.enable(true, client.id, ev.buf)
+      vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc_with_prefix"
     end
 
     -- Register the save hook once per buffer, however many clients attach.
