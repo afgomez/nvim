@@ -6,6 +6,9 @@ vim.opt.completeopt = "menuone,noselect,popup,fuzzy,preview"
 vim.opt.pumwidth = 40
 vim.opt.pumheight = 10
 
+-- Suppress insert-completion status messages, including "Pattern not found".
+vim.opt.shortmess:append("c")
+
 -- disable autocomplete for snack prompts
 vim.api.nvim_create_autocmd("OptionSet", {
   pattern = "buftype",

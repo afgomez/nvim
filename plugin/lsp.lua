@@ -5,14 +5,13 @@ vim.pack.add({
 
 -- Perform operations when a language server attaches
 --
--- Native LSP completion requests even when the prefix is empty. Cancel the
--- omnifunc before it makes a request without a keyword character to complete.
+-- Avoid automatic LSP requests with no prefix, at the beginning of a line, or
+-- immediately after whitespace. Manual completion remains available via <C-Space>.
 function vim.lsp.omnifunc_with_prefix(findstart, base)
   if findstart == 1 then
     local col = vim.fn.col(".") - 1
     local before_cursor = vim.fn.strpart(vim.fn.getline("."), 0, col)
-    local prefix = vim.fn.matchstr(before_cursor, [[\k*$]])
-    if prefix == "" then
+    if before_cursor == "" or vim.fn.matchstr(before_cursor, [[\s$]]) ~= "" then
       return -3
     end
   end
@@ -42,6 +41,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Completion sources
     if client:supports_method("textDocument/completion") then
       vim.bo[ev.buf].autocomplete = true
+      vim.bo[ev.buf].complete = "o"
       vim.lsp.completion.enable(true, client.id, ev.buf)
       vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc_with_prefix"
     end
