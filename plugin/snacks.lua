@@ -59,3 +59,7 @@ end, { desc = "Find buffers" })
 vim.keymap.set("n", "<leader>S", function()
   Snacks.picker.lsp_workspace_symbols()
 end, { desc = "Find buffers" })
+
+vim.keymap.set("n", "<leader>/", function()
+  Snacks.picker.grep()
+end, { desc = "Live grep" })
