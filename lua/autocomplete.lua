@@ -25,10 +25,11 @@ vim.keymap.set("i", "<TAB>", function()
     return "<Cmd>lua vim.snippet.jump(1)<CR>"
   end
 
-  local info = vim.fn.complete_info({ "mode", "selected" })
-  if info.mode == "" then
+  if vim.fn.pumvisible() == 0 then
     return "<TAB>"
   end
+
+  local info = vim.fn.complete_info({ "selected" })
   return info.selected >= 0 and "<C-y>" or "<C-n><C-y>"
 end, { expr = true })
 
