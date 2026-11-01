@@ -3,7 +3,7 @@ local M = {}
 local function relative_buffer_path(bufnr)
   local filename = vim.api.nvim_buf_get_name(bufnr)
   if filename == "" then
-    return nil, "PiAppend cannot be used with an unnamed buffer"
+    return nil, "DevlAgentPasteContext cannot be used with an unnamed buffer"
   end
 
   return vim.fn.fnamemodify(filename, ":."), nil
