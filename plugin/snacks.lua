@@ -40,6 +40,14 @@ require("snacks").setup({
   },
 })
 
+vim.api.nvim_create_user_command("Gbrowse", function(opts)
+  Snacks.gitbrowse({
+    what = "permalink",
+    line_start = opts.line1,
+    line_end = opts.line2,
+  })
+end, { range = true, desc = "Open lines on GitHub" })
+
 vim.keymap.set("n", "<leader>f", function()
   Snacks.picker.files()
 end, { desc = "Find files" })
