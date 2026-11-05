@@ -43,7 +43,7 @@ function M.setup()
   })
 
   -- Terminals may encode > as Shift+period via the Kitty keyboard protocol.
-  for _, lhs in ipairs({ "<leader>>", "<D->>", "<D-S-.>" }) do
+  for _, lhs in ipairs({ "<leader>ac", "<D->>", "<D-S-.>" }) do
     vim.keymap.set("n", lhs, "<cmd>DevlAgentPasteContext!<CR>", {
       desc = "Paste file reference as agent context",
     })
@@ -52,7 +52,7 @@ function M.setup()
     })
   end
 
-  for _, lhs in ipairs({ "<D-M->>", "<D-M-S-.>" }) do
+  for _, lhs in ipairs({ "<leader>ap", "<D-M->>", "<D-M-S-.>" }) do
     vim.keymap.set("v", lhs, ":DevlAgentPasteSelection!<CR>", {
       desc = "Paste selected text to agent",
     })
