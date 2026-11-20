@@ -61,6 +61,10 @@
       "rev": "83bc26a11af95527554a5a0168ee042808535bd8",
       "src": "https://github.com/vladdoster/remember.nvim"
     },
+    "rex.nvim": {
+      "rev": "10cc76413171302276064e57c56f71bd61cb0996",
+      "src": "https://github.com/markosnarinian/rex.nvim"
+    },
     "rose-pine": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
       "src": "https://github.com/rose-pine/neovim"
