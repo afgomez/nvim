@@ -107,21 +107,15 @@ vim.lsp.enable({ "lua_ls", "stylua" })
 
 -- Web dev
 --
-local oxlint_base = assert(loadfile(vim.api.nvim_get_runtime_file("lsp/oxlint.lua", false)[1]))()
-
 vim.lsp.config("oxlint", {
+  -- Force push diagnostics so `run = "onSave"` is respected. In pull mode,
+  -- Neovim re-requests (and oxlint re-lints) on every didChange.
+  -- see https://github.com/oxc-project/oxc/discussions/21317
+  capabilities = { workspace = { diagnostics = { refreshSupport = false } } },
   settings = {
     run = "onSave",
     typeAware = true,
   },
-  before_init = function(init_params, config)
-    oxlint_base.before_init(init_params, config)
-    -- Claude figured out this disables the per-stroke invocation
-    -- see https://github.com/oxc-project/oxc/discussions/21317
-    if init_params.capabilities.workspace then
-      init_params.capabilities.workspace.diagnostics = nil
-    end
-  end,
 })
 
 vim.lsp.config("tsc", {
